@@ -20,6 +20,7 @@ export interface EstateHierarchy {
 }
 
 export type AssetType = 'Leased' | 'Rented';
+export type AssetTypeFilter = 'All' | 'Leased' | 'Rented';
 
 export type AssetCategory =
   | 'Shop'
