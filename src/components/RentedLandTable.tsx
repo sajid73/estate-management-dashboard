@@ -50,8 +50,8 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
       </div>
 
       {/* Table Container with Sticky Header */}
-      <div className="flex-1 overflow-x-auto overflow-y-auto max-h-[430px] scrollbar-thin">
-        <table className="w-full text-left text-xs border-collapse">
+      <div className="flex-1 overflow-x-auto overflow-y-auto min-h-[220px] scrollbar-thin">
+        <table className="w-full min-w-[580px] text-left text-xs border-collapse">
           <thead className="sticky top-0 bg-[#162744] text-white font-bold uppercase tracking-wider text-[10px] border-b border-[#22395d] z-10 shadow-xs">
             <tr>
               <th className="py-2.5 px-3">1. Client Name</th>
