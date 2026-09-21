@@ -65,8 +65,7 @@ export const RevenueDueChart: React.FC = () => {
   const totals = useMemo(() => {
     const rev = monthlyRevenueData.reduce((acc, curr) => acc + curr.revenue, 0);
     const due = monthlyRevenueData.reduce((acc, curr) => acc + curr.due, 0);
-    const rate = ((rev / (rev + due)) * 100).toFixed(1);
-    return { rev, due, rate };
+    return { rev, due };
   }, []);
 
   return (
@@ -88,9 +87,6 @@ export const RevenueDueChart: React.FC = () => {
             <h3 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
               Monthly Revenue & Due
             </h3>
-            <p className="text-xs text-slate-500 font-medium">
-              Chittagong Port Authority monthly estate billing vs outstanding collections
-            </p>
           </div>
         </div>
 
@@ -100,7 +96,7 @@ export const RevenueDueChart: React.FC = () => {
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-200 shadow-2xs">
             <TrendingUp className="w-3.5 h-3.5 text-teal-600 shrink-0" />
             <div>
-              <div className="text-[10px] uppercase font-semibold text-teal-700">Total Billed YTD</div>
+              <div className="text-[10px] uppercase font-semibold text-teal-700">Total Billed</div>
               <div className="text-xs sm:text-sm font-extrabold text-teal-950">
                 {(totals.rev / 1000000).toFixed(2)}M BDT
               </div>
@@ -115,14 +111,6 @@ export const RevenueDueChart: React.FC = () => {
               <div className="text-xs sm:text-sm font-extrabold text-orange-950">
                 {(totals.due / 1000).toFixed(0)}k BDT
               </div>
-            </div>
-          </div>
-
-          {/* Collection Rate Pill */}
-          <div className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 shadow-2xs">
-            <div className="text-[10px] uppercase font-semibold text-slate-500">Realization Rate</div>
-            <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-              {totals.rate}%
             </div>
           </div>
         </div>

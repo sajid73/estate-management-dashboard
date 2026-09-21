@@ -81,7 +81,7 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
         <div className="flex items-center gap-3 pl-11 sm:pl-0 self-end sm:self-auto">
           <div className="text-right">
             <span className="text-[11px] text-slate-300 font-medium block">
-              Total Jurisdiction
+              Total Land
             </span>
             <span
               id="total-land-value"
@@ -149,9 +149,6 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                   <h3 className="text-sm font-bold text-slate-900">
                     Commercial
                   </h3>
-                  <span className="text-[11px] text-slate-500">
-                    Revenue generating leases & vacant plots
-                  </span>
                 </div>
               </div>
 
@@ -339,9 +336,6 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                   <h3 className="text-sm font-bold text-slate-900">
                     Non-Commercial
                   </h3>
-                  <span className="text-[11px] text-slate-500">
-                    Port infrastructure, residential colonies, civic utilities
-                  </span>
                 </div>
               </div>
 
