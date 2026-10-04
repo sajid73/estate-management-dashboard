@@ -121,7 +121,7 @@ export const RentedLandFilters: React.FC<RentedLandFiltersProps> = ({
       >
         {/* 1. Search Input (Desktop visible) */}
         <div className="hidden lg:flex lg:col-span-3 flex-col gap-1 text-xs">
-          <label htmlFor="filter-search-input" className="font-semibold text-slate-700">
+          <label htmlFor="filter-search-input" className="font-semibold text-slate-700 h-[18px] flex items-center">
             Search
           </label>
           <div className="relative">

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { X, Building2, TableProperties, MapPin } from 'lucide-react';
+import { X, KeyRound, TableProperties, MapPin } from 'lucide-react';
 import { AssetTypeFilter, RentedAsset, MouzaLocation, AssetCategory } from '../types';
 import { rentedLandData } from '../data/rentedLandData';
 import { AssetTypeTabs } from './AssetTypeTabs';
@@ -183,7 +183,7 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
         <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-7 h-7 sm:w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-400 shrink-0">
-              <Building2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <KeyRound className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
             <div>
               <h2

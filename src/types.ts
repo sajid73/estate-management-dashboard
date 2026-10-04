@@ -67,6 +67,7 @@ export interface RentedAsset {
   renewableDate: string;
   latitude: number;
   longitude: number;
+  installmentAmount: number;
   installmentStatus: InstallmentStatus;
   dueAmount: number;
   dueMonths: number;

@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { NonCommercialAsset } from '../types';
+import { NonCommercialAsset, NonCommercialCategoryName } from '../types';
 import {
   MapPin,
   ChevronLeft,
@@ -7,9 +7,13 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Inbox,
-  Info,
+  Eye,
   X,
-  TreePine,
+  Anchor,
+  Landmark,
+  ShieldAlert,
+  Waves,
+  Mountain,
 } from 'lucide-react';
 
 interface NonCommercialTableProps {
@@ -19,6 +23,24 @@ interface NonCommercialTableProps {
 }
 
 const ITEMS_PER_PAGE = 10;
+
+// Category-specific icons matching title
+const getNonCommCategoryIcon = (category: NonCommercialCategoryName | string) => {
+  switch (category) {
+    case 'CPA-Occupied Land':
+      return <Anchor className="w-3.5 h-3.5 text-blue-700 shrink-0" />;
+    case 'Govt. / Organizational Land':
+      return <Landmark className="w-3.5 h-3.5 text-emerald-700 shrink-0" />;
+    case 'Occupied Land':
+      return <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />;
+    case 'Infrastructure & Waterways':
+      return <Waves className="w-3.5 h-3.5 text-cyan-700 shrink-0" />;
+    case 'Unusable Land':
+      return <Mountain className="w-3.5 h-3.5 text-slate-600 shrink-0" />;
+    default:
+      return <Landmark className="w-3.5 h-3.5 text-slate-600 shrink-0" />;
+  }
+};
 
 export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
   assets,
@@ -52,9 +74,9 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
       case 'Infrastructure & Waterways':
         return 'bg-cyan-100 text-cyan-900 border-cyan-300';
       case 'Unusable Land':
-        return 'bg-slate-200 text-slate-800 border-slate-300';
+        return 'bg-slate-100 text-slate-900 border-slate-300';
       default:
-        return 'bg-slate-100 text-slate-800 border-slate-200';
+        return 'bg-slate-100 text-slate-800 border-slate-300';
     }
   };
 
@@ -70,25 +92,21 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
         </div>
       </div>
 
-      {/* Table Container with Sticky Header */}
+      {/* Table Container with Sticky Header - Fits container without horizontal scroll */}
       <div className="flex-1 overflow-x-auto overflow-y-auto min-h-[220px] scrollbar-thin">
-        <table className="w-full min-w-[850px] text-left text-xs border-collapse">
+        <table className="w-full text-left text-xs border-collapse">
           <thead className="sticky top-0 bg-[#162744] text-white font-bold uppercase tracking-wider text-[10px] border-b border-[#22395d] z-10 shadow-xs">
             <tr>
-              <th className="py-2.5 px-3 min-w-[190px]">Plot / Installation Name</th>
-              <th className="py-2.5 px-2.5 min-w-[130px]">Category</th>
-              <th className="py-2.5 px-2.5 min-w-[150px]">Department / Occupant</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">Mouza</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">Land Amount</th>
-              <th className="py-2.5 px-3 min-w-[200px]">Usage / Description</th>
-              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Details</th>
-              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Map</th>
+              <th className="py-2.5 px-3">Plot / Installation Name</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Category</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Department / Occupant</th>
+              <th className="py-2.5 px-2 text-center whitespace-nowrap w-[76px]">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
             {paginatedAssets.length === 0 ? (
               <tr>
-                <td colSpan={8} className="text-center py-12 text-slate-400">
+                <td colSpan={4} className="text-center py-12 text-slate-400">
                   <Inbox className="w-7 h-7 mx-auto mb-1.5 opacity-40" />
                   <span className="text-xs">No matching non-commercial plots found. Adjust filters or search.</span>
                 </td>
@@ -107,91 +125,74 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                     }`}
                     onClick={() => onSelectAssetForMap(row)}
                   >
-                    {/* Plot Name */}
-                    <td className="py-2.5 px-3">
-                      <div className="font-bold text-slate-900 text-xs leading-tight">
+                    {/* Plot Name with Land Amount & Mouza (Same as Already Rented) */}
+                    <td className="py-2 px-3">
+                      <div className="font-bold text-slate-900 text-xs sm:text-sm leading-tight">
                         {row.plotName}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">
-                        #{row.id}
+                      <div className="text-[11px] text-slate-600 flex items-center gap-1.5 mt-0.5">
+                        <span className="font-bold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded-xs">
+                          {row.landAmount}
+                        </span>
+                        <span className="text-slate-400">•</span>
+                        <span className="inline-flex items-center gap-0.5 font-medium text-slate-600">
+                          <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                          {row.mouza}
+                        </span>
+                        <span className="text-slate-400">•</span>
+                        <span className="text-[10px] text-slate-400 font-mono">
+                          #{row.id}
+                        </span>
                       </div>
                     </td>
 
-                    {/* Category */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
+                    {/* Category with custom proper icon */}
+                    <td className="py-2 px-2.5 whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border shadow-2xs ${getCategoryBadgeClass(
                           row.category
                         )}`}
                       >
+                        {getNonCommCategoryIcon(row.category)}
                         {row.category}
                       </span>
                     </td>
 
                     {/* Department / Occupant */}
-                    <td className="py-2.5 px-2.5">
+                    <td className="py-2 px-2.5">
                       <div className="text-slate-800 font-semibold text-[11px] leading-tight">
                         {row.departmentOrOccupant}
                       </div>
                     </td>
 
-                    {/* Mouza */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1 text-slate-700 font-medium text-[11px]">
-                        <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-                        {row.mouza}
-                      </span>
-                    </td>
-
-                    {/* Land Amount */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
-                      <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded text-[11px] border border-slate-200">
-                        {row.landAmount}
-                      </span>
-                    </td>
-
-                    {/* Current Usage / Description */}
-                    <td className="py-2.5 px-3">
-                      <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
-                        {row.currentUsage}
-                      </p>
-                    </td>
-
-                    {/* Details Column */}
-                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDetailAsset(row);
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-md transition-all cursor-pointer bg-slate-100 hover:bg-[#162744] text-slate-700 hover:text-white border border-slate-300 shadow-2xs"
-                        title={`View details for ${row.plotName}`}
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                        <span>Details</span>
-                      </button>
-                    </td>
-
-                    {/* Map View Button */}
-                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                      <button
-                        id={`btn-view-non-comm-map-${row.id}`}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectAssetForMap(row);
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-md transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-emerald-700 text-white shadow-xs'
-                            : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-600 hover:text-white border border-emerald-200'
-                        }`}
-                        title={`Locate ${row.plotName} on map`}
-                      >
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>Map</span>
-                      </button>
+                    {/* Combined Actions (Details & Map) */}
+                    <td className="py-2 px-2 text-center whitespace-nowrap w-[76px]">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDetailAsset(row);
+                          }}
+                          className="p-1 rounded-md text-blue-600 hover:text-blue-800 hover:bg-blue-50 border border-blue-200 transition-colors cursor-pointer shadow-2xs"
+                          title="View Plot Details"
+                          aria-label="View Plot Details"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectAssetForMap(row);
+                          }}
+                          className="p-1 rounded-md text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 border border-emerald-200 transition-colors cursor-pointer shadow-2xs"
+                          title="Locate on Map"
+                          aria-label="Locate on Map"
+                        >
+                          <MapPin className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -201,19 +202,19 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
         </table>
       </div>
 
-      {/* Pagination Controls */}
-      <div className="p-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-600">
-        <div>
-          Page <span className="font-bold text-slate-900">{validPage}</span> of{' '}
-          <span className="font-bold text-slate-900">{totalPages}</span>
+      {/* Pagination Footer */}
+      <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+        <div className="text-slate-500 hidden sm:block">
+          Showing {assets.length > 0 ? (validPage - 1) * ITEMS_PER_PAGE + 1 : 0} to{' '}
+          {Math.min(validPage * ITEMS_PER_PAGE, assets.length)} of {assets.length} entries
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 mx-auto sm:mx-0">
           <button
             type="button"
             onClick={() => setCurrentPage(1)}
-            disabled={validPage <= 1}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === 1}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="First Page"
           >
             <ChevronsLeft className="w-4 h-4" />
@@ -221,22 +222,22 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
           <button
             type="button"
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={validPage <= 1}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === 1}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Previous Page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="px-2 font-bold text-slate-800">
-            {validPage}
+          <span className="px-2 text-xs font-semibold text-slate-700">
+            {validPage} / {totalPages}
           </span>
 
           <button
             type="button"
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={validPage >= totalPages}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === totalPages}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Next Page"
           >
             <ChevronRight className="w-4 h-4" />
@@ -244,8 +245,8 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
           <button
             type="button"
             onClick={() => setCurrentPage(totalPages)}
-            disabled={validPage >= totalPages}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === totalPages}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Last Page"
           >
             <ChevronsRight className="w-4 h-4" />
@@ -269,7 +270,7 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
             {/* Popup Header */}
             <div className="px-4 py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
               <div className="flex items-center gap-2">
-                <TreePine className="w-4 h-4 text-emerald-400" />
+                {getNonCommCategoryIcon(detailAsset.category)}
                 <h3 id="non-comm-details-title" className="text-sm font-bold tracking-tight">
                   Plot Details
                 </h3>
@@ -294,7 +295,8 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                   {detailAsset.plotName}
                 </div>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(detailAsset.category)}`}>
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(detailAsset.category)}`}>
+                    {getNonCommCategoryIcon(detailAsset.category)}
                     {detailAsset.category}
                   </span>
                   <span className="text-[10px] text-slate-400 font-mono">

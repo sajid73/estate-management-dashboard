@@ -1,5 +1,16 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { X, TreePine, TableProperties, MapPin, Search } from 'lucide-react';
+import {
+  X,
+  TableProperties,
+  MapPin,
+  Search,
+  Anchor,
+  Landmark,
+  ShieldAlert,
+  Waves,
+  Mountain,
+  Layers,
+} from 'lucide-react';
 import { NonCommercialAsset, NonCommercialCategoryName, MouzaLocation } from '../types';
 import { nonCommercialData } from '../data/nonCommercialData';
 import { NonCommercialTable } from './NonCommercialTable';
@@ -24,13 +35,18 @@ const ALL_MOUZAS: MouzaLocation[] = [
   'Faujdarhat',
 ];
 
-const CATEGORIES: Array<{ id: NonCommercialCategoryName | 'All'; label: string; countAcre: string }> = [
-  { id: 'All', label: 'All Non-Commercial', countAcre: '2,750 acre' },
-  { id: 'CPA-Occupied Land', label: 'CPA-Occupied', countAcre: '820 acre' },
-  { id: 'Govt. / Organizational Land', label: 'Govt. / Org.', countAcre: '640 acre' },
-  { id: 'Occupied Land', label: 'Occupied Land', countAcre: '310 acre' },
-  { id: 'Infrastructure & Waterways', label: 'Infrastructure', countAcre: '560 acre' },
-  { id: 'Unusable Land', label: 'Unusable Land', countAcre: '420 acre' },
+const CATEGORIES: Array<{
+  id: NonCommercialCategoryName | 'All';
+  label: string;
+  countAcre: string;
+  icon: React.ReactNode;
+}> = [
+  { id: 'All', label: 'All Non-Commercial', countAcre: '2,750 acre', icon: <Layers className="w-3.5 h-3.5" /> },
+  { id: 'CPA-Occupied Land', label: 'CPA-Occupied', countAcre: '820 acre', icon: <Anchor className="w-3.5 h-3.5" /> },
+  { id: 'Govt. / Organizational Land', label: 'Govt. / Org.', countAcre: '640 acre', icon: <Landmark className="w-3.5 h-3.5" /> },
+  { id: 'Occupied Land', label: 'Occupied Land', countAcre: '310 acre', icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+  { id: 'Infrastructure & Waterways', label: 'Infrastructure', countAcre: '560 acre', icon: <Waves className="w-3.5 h-3.5" /> },
+  { id: 'Unusable Land', label: 'Unusable Land', countAcre: '420 acre', icon: <Mountain className="w-3.5 h-3.5" /> },
 ];
 
 export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
@@ -66,6 +82,7 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  // Clear all filters
   const handleClearFilters = () => {
     setSearchTerm('');
     setSelectedMouzas([]);
@@ -74,7 +91,7 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
 
   const hasActiveFilters = searchTerm.trim() !== '' || selectedMouzas.length > 0;
 
-  // Filter pipeline: Category -> Search -> Mouza (NO commercial filters like renewable date/fees)
+  // Filtered dataset
   const filteredAssets = useMemo(() => {
     return nonCommercialData.filter((item) => {
       // 1. Category filter
@@ -122,8 +139,8 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
         {/* Modal Header */}
         <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="w-7 h-7 sm:w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0">
-              <TreePine className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <div className="w-7 h-7 sm:w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300 shrink-0">
+              <Anchor className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
             <div>
               <h2
@@ -166,17 +183,18 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
                         setActiveCategory(cat.id);
                         setSelectedAsset(null);
                       }}
-                      className={`whitespace-nowrap flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      className={`whitespace-nowrap flex items-center gap-2 px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#162744] text-white shadow-xs'
                           : 'bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-slate-300/80 shadow-2xs'
                       }`}
                     >
+                      <span className="shrink-0">{cat.icon}</span>
                       <span>{cat.label}</span>
                       <span
                         className={`text-[11px] px-1.5 py-0.2 rounded-full font-black ${
                           isActive
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-blue-600 text-white'
                             : 'bg-slate-200 text-slate-800'
                         }`}
                       >
@@ -220,25 +238,41 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
             </div>
           </div>
 
-          {/* Filter Row: Search & Mouza only (NO renewable date/fees/financial columns) */}
-          <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-center gap-2.5">
-            {/* Search Input */}
-            <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setSelectedAsset(null);
-                }}
-                placeholder="Search plot name, department, mouza, usage..."
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-md text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
-              />
+          {/* Filter Row: Search & Mouza (Pixel-aligned on the exact same horizontal level) */}
+          <div className="bg-white p-2.5 sm:p-3 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-end gap-2.5">
+            {/* Search Input with matching label */}
+            <div className="flex-1 min-w-[220px] flex flex-col gap-1 text-xs">
+              <label htmlFor="search-non-comm-input" className="font-semibold text-slate-700 h-[18px] flex items-center">
+                Search
+              </label>
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="search-non-comm-input"
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setSelectedAsset(null);
+                  }}
+                  placeholder="Search plot name, department, mouza, usage..."
+                  className="w-full pl-8 pr-7 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 focus:ring-1 focus:ring-blue-500 h-[34px]"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm('')}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Mouza Location Filter */}
-            <div className="min-w-[180px]">
+            <div className="w-[190px] sm:w-[220px]">
               <MultiSelectDropdown
                 label="Mouza"
                 options={ALL_MOUZAS}
@@ -256,7 +290,7 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 rounded-md text-xs transition-colors cursor-pointer"
+                className="h-[34px] px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-2xs"
               >
                 Clear Filters
               </button>

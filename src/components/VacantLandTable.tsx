@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { VacantAsset } from '../types';
+import { VacantAsset, AssetCategory } from '../types';
 import {
   MapPin,
   ChevronLeft,
@@ -8,9 +8,16 @@ import {
   ChevronsRight,
   Inbox,
   Building,
-  Info,
+  Building2,
+  Store,
+  Warehouse,
+  ShoppingBag,
+  Maximize2,
+  Factory,
+  Layers,
+  Eye,
   X,
-  AlertCircle,
+  Compass,
 } from 'lucide-react';
 
 interface VacantLandTableProps {
@@ -20,6 +27,28 @@ interface VacantLandTableProps {
 }
 
 const ITEMS_PER_PAGE = 10;
+
+// Category-specific icons matching title
+const getCategoryIcon = (category: AssetCategory | string) => {
+  switch (category) {
+    case 'Shop':
+      return <Store className="w-3.5 h-3.5 text-blue-600 shrink-0" />;
+    case 'Warehouse':
+      return <Warehouse className="w-3.5 h-3.5 text-amber-600 shrink-0" />;
+    case 'Office':
+      return <Building2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />;
+    case 'Market':
+      return <ShoppingBag className="w-3.5 h-3.5 text-emerald-600 shrink-0" />;
+    case 'Open Space':
+      return <Maximize2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />;
+    case 'Commercial Space':
+      return <Building className="w-3.5 h-3.5 text-sky-600 shrink-0" />;
+    case 'Industrial Space':
+      return <Factory className="w-3.5 h-3.5 text-violet-600 shrink-0" />;
+    default:
+      return <Layers className="w-3.5 h-3.5 text-slate-500 shrink-0" />;
+  }
+};
 
 export const VacantLandTable: React.FC<VacantLandTableProps> = ({
   assets,
@@ -48,12 +77,12 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
         return 'bg-emerald-100 text-emerald-900 border-emerald-300';
       case 'Tender Scheduled':
         return 'bg-blue-100 text-blue-900 border-blue-300';
-      case 'Available for Lease':
-        return 'bg-teal-100 text-teal-900 border-teal-300';
       case 'Under Survey':
         return 'bg-amber-100 text-amber-900 border-amber-300';
+      case 'Available for Lease':
+        return 'bg-teal-100 text-teal-900 border-teal-300';
       default:
-        return 'bg-slate-100 text-slate-800 border-slate-200';
+        return 'bg-slate-100 text-slate-800 border-slate-300';
     }
   };
 
@@ -69,25 +98,21 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
         </div>
       </div>
 
-      {/* Table Container with Sticky Header */}
+      {/* Table Container with Sticky Header - Fits container without horizontal scroll */}
       <div className="flex-1 overflow-x-auto overflow-y-auto min-h-[220px] scrollbar-thin">
-        <table className="w-full min-w-[860px] text-left text-xs border-collapse">
+        <table className="w-full text-left text-xs border-collapse">
           <thead className="sticky top-0 bg-[#162744] text-white font-bold uppercase tracking-wider text-[10px] border-b border-[#22395d] z-10 shadow-xs">
             <tr>
-              <th className="py-2.5 px-3 min-w-[190px]">Vacant Plot Name</th>
-              <th className="py-2.5 px-2.5 min-w-[120px]">Proposed Category</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">Land Amount</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">Mouza</th>
-              <th className="py-2.5 px-3 min-w-[180px]">Proposed Zoning / Use</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">Tender Status</th>
-              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Details</th>
-              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Map</th>
+              <th className="py-2.5 px-3">Vacant Plot Name</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Category</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Status</th>
+              <th className="py-2.5 px-2 text-center whitespace-nowrap w-[76px]">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
             {paginatedAssets.length === 0 ? (
               <tr>
-                <td colSpan={8} className="text-center py-12 text-slate-400">
+                <td colSpan={4} className="text-center py-12 text-slate-400">
                   <Inbox className="w-7 h-7 mx-auto mb-1.5 opacity-40" />
                   <span className="text-xs">No matching vacant plots found. Adjust filters or search.</span>
                 </td>
@@ -106,50 +131,39 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
                     }`}
                     onClick={() => onSelectAssetForMap(row)}
                   >
-                    {/* Plot Name & Code */}
-                    <td className="py-2.5 px-3">
-                      <div className="font-bold text-slate-900 text-xs leading-tight">
+                    {/* Plot Name with Land Amount & Mouza (Same as Already Rented) */}
+                    <td className="py-2 px-3">
+                      <div className="font-bold text-slate-900 text-xs sm:text-sm leading-tight">
                         {row.plotName}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono mt-0.5">
-                        #{row.plotCode}
+                      <div className="text-[11px] text-slate-600 flex items-center gap-1.5 mt-0.5">
+                        <span className="font-bold text-slate-800 bg-slate-100 border border-slate-200 px-1.5 py-0.2 rounded-xs">
+                          {row.landAmount}
+                        </span>
+                        <span className="text-slate-400">•</span>
+                        <span className="inline-flex items-center gap-0.5 font-medium text-slate-600">
+                          <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                          {row.mouza}
+                        </span>
+                        <span className="text-slate-400">•</span>
+                        <span className="text-[10px] text-slate-400 font-mono">
+                          #{row.plotCode}
+                        </span>
                       </div>
                     </td>
 
-                    {/* Proposed Category */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1 font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[11px]">
-                        <Building className="w-3 h-3 text-slate-500" />
+                    {/* Proposed Category with matching icon */}
+                    <td className="py-2 px-2.5 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md text-[11px]">
+                        {getCategoryIcon(row.category)}
                         {row.category}
                       </span>
                     </td>
 
-                    {/* Land Amount */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
-                      <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded text-[11px] border border-slate-200">
-                        {row.landAmount}
-                      </span>
-                    </td>
-
-                    {/* Mouza */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1 text-slate-700 font-medium text-[11px]">
-                        <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
-                        {row.mouza}
-                      </span>
-                    </td>
-
-                    {/* Proposed Zoning / Use */}
-                    <td className="py-2.5 px-3">
-                      <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
-                        {row.zoning}
-                      </p>
-                    </td>
-
                     {/* Tender Status */}
-                    <td className="py-2.5 px-2.5 whitespace-nowrap">
+                    <td className="py-2 px-2.5 whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(
+                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shadow-2xs ${getStatusBadge(
                           row.status
                         )}`}
                       >
@@ -157,41 +171,34 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
                       </span>
                     </td>
 
-                    {/* Details Column */}
-                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setDetailAsset(row);
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-md transition-all cursor-pointer bg-slate-100 hover:bg-[#162744] text-slate-700 hover:text-white border border-slate-300 shadow-2xs"
-                        title={`View details for ${row.plotName}`}
-                      >
-                        <Info className="w-3.5 h-3.5" />
-                        <span>Details</span>
-                      </button>
-                    </td>
-
-                    {/* Map View Button */}
-                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
-                      <button
-                        id={`btn-view-vacant-map-${row.id}`}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectAssetForMap(row);
-                        }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-md transition-all cursor-pointer ${
-                          isSelected
-                            ? 'bg-amber-700 text-white shadow-xs'
-                            : 'bg-amber-50 text-amber-900 hover:bg-amber-600 hover:text-white border border-amber-200'
-                        }`}
-                        title={`Locate ${row.plotName} on map`}
-                      >
-                        <MapPin className="w-3.5 h-3.5" />
-                        <span>Map</span>
-                      </button>
+                    {/* Combined Actions (Details & Map) */}
+                    <td className="py-2 px-2 text-center whitespace-nowrap w-[76px]">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDetailAsset(row);
+                          }}
+                          className="p-1 rounded-md text-blue-600 hover:text-blue-800 hover:bg-blue-50 border border-blue-200 transition-colors cursor-pointer shadow-2xs"
+                          title="View Plot Details"
+                          aria-label="View Plot Details"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectAssetForMap(row);
+                          }}
+                          className="p-1 rounded-md text-amber-600 hover:text-amber-800 hover:bg-amber-50 border border-amber-200 transition-colors cursor-pointer shadow-2xs"
+                          title="Locate on Map"
+                          aria-label="Locate on Map"
+                        >
+                          <MapPin className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -201,19 +208,19 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
         </table>
       </div>
 
-      {/* Pagination Controls */}
-      <div className="p-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-600">
-        <div>
-          Page <span className="font-bold text-slate-900">{validPage}</span> of{' '}
-          <span className="font-bold text-slate-900">{totalPages}</span>
+      {/* Pagination Footer */}
+      <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+        <div className="text-slate-500 hidden sm:block">
+          Showing {assets.length > 0 ? (validPage - 1) * ITEMS_PER_PAGE + 1 : 0} to{' '}
+          {Math.min(validPage * ITEMS_PER_PAGE, assets.length)} of {assets.length} entries
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 mx-auto sm:mx-0">
           <button
             type="button"
             onClick={() => setCurrentPage(1)}
-            disabled={validPage <= 1}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === 1}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="First Page"
           >
             <ChevronsLeft className="w-4 h-4" />
@@ -221,22 +228,22 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
           <button
             type="button"
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={validPage <= 1}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === 1}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Previous Page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="px-2 font-bold text-slate-800">
-            {validPage}
+          <span className="px-2 text-xs font-semibold text-slate-700">
+            {validPage} / {totalPages}
           </span>
 
           <button
             type="button"
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={validPage >= totalPages}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === totalPages}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Next Page"
           >
             <ChevronRight className="w-4 h-4" />
@@ -244,8 +251,8 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
           <button
             type="button"
             onClick={() => setCurrentPage(totalPages)}
-            disabled={validPage >= totalPages}
-            className="p-1 rounded text-slate-600 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+            disabled={validPage === totalPages}
+            className="p-1 rounded border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
             title="Last Page"
           >
             <ChevronsRight className="w-4 h-4" />
@@ -269,7 +276,7 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
             {/* Popup Header */}
             <div className="px-4 py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
               <div className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-400" />
+                <Compass className="w-4 h-4 text-amber-400" />
                 <h3 id="vacant-details-title" className="text-sm font-bold tracking-tight">
                   Vacant Plot Details
                 </h3>
@@ -294,7 +301,8 @@ export const VacantLandTable: React.FC<VacantLandTableProps> = ({
                   {detailAsset.plotName}
                 </div>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                    {getCategoryIcon(detailAsset.category)}
                     {detailAsset.category}
                   </span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadge(detailAsset.status)}`}>

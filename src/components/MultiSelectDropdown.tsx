@@ -53,7 +53,7 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
   return (
     <div className="relative flex flex-col gap-1 text-xs" ref={dropdownRef}>
-      <label className="font-semibold text-slate-700 flex items-center justify-between">
+      <label className="font-semibold text-slate-700 h-[18px] flex items-center justify-between">
         <span>{label}</span>
         {selected.length > 0 && (
           <span className="text-[10px] text-blue-700 font-bold bg-blue-50 px-1.5 py-0.2 rounded">

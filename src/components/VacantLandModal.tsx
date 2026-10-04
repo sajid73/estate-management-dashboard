@@ -1,5 +1,19 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { X, AlertCircle, TableProperties, MapPin, Search } from 'lucide-react';
+import {
+  X,
+  Compass,
+  TableProperties,
+  MapPin,
+  Search,
+  Building,
+  Building2,
+  Store,
+  Warehouse,
+  ShoppingBag,
+  Maximize2,
+  Factory,
+  Layers,
+} from 'lucide-react';
 import { VacantAsset, AssetCategory, MouzaLocation } from '../types';
 import { vacantLandData } from '../data/vacantLandData';
 import { VacantLandTable } from './VacantLandTable';
@@ -23,15 +37,15 @@ const ALL_MOUZAS: MouzaLocation[] = [
   'Faujdarhat',
 ];
 
-const CATEGORY_TABS: Array<{ id: AssetCategory | 'All'; label: string }> = [
-  { id: 'All', label: 'All Vacant Plots' },
-  { id: 'Open Space', label: 'Open Space' },
-  { id: 'Warehouse', label: 'Warehouse' },
-  { id: 'Industrial Space', label: 'Industrial' },
-  { id: 'Office', label: 'Office' },
-  { id: 'Commercial Space', label: 'Commercial' },
-  { id: 'Shop', label: 'Shop' },
-  { id: 'Market', label: 'Market' },
+const CATEGORY_TABS: Array<{ id: AssetCategory | 'All'; label: string; icon: React.ReactNode }> = [
+  { id: 'All', label: 'All Vacant Plots', icon: <Layers className="w-3.5 h-3.5" /> },
+  { id: 'Open Space', label: 'Open Space', icon: <Maximize2 className="w-3.5 h-3.5" /> },
+  { id: 'Warehouse', label: 'Warehouse', icon: <Warehouse className="w-3.5 h-3.5" /> },
+  { id: 'Industrial Space', label: 'Industrial', icon: <Factory className="w-3.5 h-3.5" /> },
+  { id: 'Office', label: 'Office', icon: <Building2 className="w-3.5 h-3.5" /> },
+  { id: 'Commercial Space', label: 'Commercial', icon: <Building className="w-3.5 h-3.5" /> },
+  { id: 'Shop', label: 'Shop', icon: <Store className="w-3.5 h-3.5" /> },
+  { id: 'Market', label: 'Market', icon: <ShoppingBag className="w-3.5 h-3.5" /> },
 ];
 
 export const VacantLandModal: React.FC<VacantLandModalProps> = ({
@@ -64,6 +78,7 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  // Clear all filters
   const handleClearFilters = () => {
     setSearchTerm('');
     setSelectedMouzas([]);
@@ -72,24 +87,24 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
 
   const hasActiveFilters = searchTerm.trim() !== '' || selectedMouzas.length > 0;
 
+  // Filtered dataset
   const filteredAssets = useMemo(() => {
     return vacantLandData.filter((item) => {
-      // 1. Category Tab
+      // 1. Category filter
       if (activeCategory !== 'All' && item.category !== activeCategory) {
         return false;
       }
 
-      // 2. Search Term
+      // 2. Search term filter
       if (searchTerm.trim()) {
         const term = searchTerm.toLowerCase();
         const matches =
           item.plotName.toLowerCase().includes(term) ||
           item.plotCode.toLowerCase().includes(term) ||
           item.mouza.toLowerCase().includes(term) ||
-          item.category.toLowerCase().includes(term) ||
+          item.landAmount.toLowerCase().includes(term) ||
           item.zoning.toLowerCase().includes(term) ||
-          item.status.toLowerCase().includes(term) ||
-          item.landAmount.toLowerCase().includes(term);
+          item.status.toLowerCase().includes(term);
         if (!matches) return false;
       }
 
@@ -122,17 +137,17 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
         <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-7 h-7 sm:w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
-              <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
             <div>
               <h2
                 id="vacant-modal-title"
                 className="text-xs sm:text-base font-bold tracking-tight text-white uppercase"
               >
-                Available / Vacant - Commercial Land Records
+                Available / Vacant Land - Tender & Plot Registry
               </h2>
               <p className="text-[9px] sm:text-[11px] text-slate-300 truncate max-w-[240px] sm:max-w-none">
-                Chittagong Port unallocated plots ready for lease tenders & future allocations (80 acre • {vacantLandData.length} plots)
+                Chittagong Port Authority commercial plots available for fresh lease & allotment (80 acre)
               </p>
             </div>
           </div>
@@ -150,24 +165,23 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
 
         {/* Modal Body */}
         <div className="flex-1 flex flex-col p-2 sm:p-4 overflow-y-auto lg:overflow-hidden bg-slate-50 gap-2 sm:gap-3 min-h-0">
-          {/* Category Tabs (Styled identical to non-commercial tabs & Centered!) */}
+          {/* Category Tabs (High Visibility & Centered) */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-slate-200 pb-2">
             <div className="flex-1 flex justify-center w-full overflow-x-auto">
               <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/90 rounded-lg border border-slate-300 scrollbar-thin">
-                {CATEGORY_TABS.map((cat) => {
-                  const isActive = activeCategory === cat.id;
+                {CATEGORY_TABS.map((tab) => {
+                  const isActive = activeCategory === tab.id;
                   const count =
-                    cat.id === 'All'
+                    tab.id === 'All'
                       ? vacantLandData.length
-                      : vacantLandData.filter((i) => i.category === cat.id).length;
-
+                      : vacantLandData.filter((i) => i.category === tab.id).length;
                   return (
                     <button
-                      key={cat.id}
-                      id={`tab-vacant-${cat.id.toLowerCase().replace(/[\s/.]/g, '-')}`}
+                      key={tab.id}
+                      id={`tab-vacant-${tab.id.toLowerCase().replace(/[\s/]/g, '-')}`}
                       type="button"
                       onClick={() => {
-                        setActiveCategory(cat.id);
+                        setActiveCategory(tab.id);
                         setSelectedAsset(null);
                       }}
                       className={`whitespace-nowrap flex items-center gap-2 px-3 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer ${
@@ -176,9 +190,10 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
                           : 'bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-slate-300/80 shadow-2xs'
                       }`}
                     >
-                      <span>{cat.label}</span>
+                      <span className="shrink-0">{tab.icon}</span>
+                      <span>{tab.label}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+                        className={`text-[11px] px-1.5 py-0.2 rounded-full font-black ${
                           isActive
                             ? 'bg-amber-500 text-white'
                             : 'bg-slate-200 text-slate-800'
@@ -224,25 +239,41 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
             </div>
           </div>
 
-          {/* Filter Row: Search & Mouza only */}
-          <div className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-center gap-2.5">
-            {/* Search Input */}
-            <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setSelectedAsset(null);
-                }}
-                placeholder="Search vacant plot name, code, mouza, zoning..."
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-300 rounded-md text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
-              />
+          {/* Filter Row: Search & Mouza (Pixel-aligned on the exact same horizontal level) */}
+          <div className="bg-white p-2.5 sm:p-3 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-end gap-2.5">
+            {/* Search Input with matching label */}
+            <div className="flex-1 min-w-[220px] flex flex-col gap-1 text-xs">
+              <label htmlFor="search-vacant-input" className="font-semibold text-slate-700 h-[18px] flex items-center">
+                Search
+              </label>
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="search-vacant-input"
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setSelectedAsset(null);
+                  }}
+                  placeholder="Search vacant plot name, code, mouza, zoning..."
+                  className="w-full pl-8 pr-7 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-amber-500 focus:ring-1 focus:ring-amber-500 h-[34px]"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm('')}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Mouza Location Filter */}
-            <div className="min-w-[180px]">
+            <div className="w-[190px] sm:w-[220px]">
               <MultiSelectDropdown
                 label="Mouza"
                 options={ALL_MOUZAS}
@@ -260,7 +291,7 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 rounded-md text-xs transition-colors cursor-pointer"
+                className="h-[34px] px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-center shrink-0 shadow-2xs"
               >
                 Clear Filters
               </button>
@@ -285,7 +316,7 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
               />
             </div>
 
-            {/* Spatial Map */}
+            {/* Chittagong Map */}
             <div
               className={`${
                 mobileView === 'map' ? 'flex' : 'hidden lg:flex'
@@ -309,7 +340,7 @@ export const VacantLandModal: React.FC<VacantLandModalProps> = ({
         <div className="px-3 sm:px-6 py-2 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
           <div className="text-[10px] sm:text-[11px] text-slate-500">
             Showing <strong className="text-slate-800">{filteredAssets.length}</strong> of{' '}
-            <strong>{vacantLandData.length}</strong> vacant plots
+            <strong>{vacantLandData.length}</strong> plots
           </div>
           <button
             type="button"
