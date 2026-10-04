@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Sidebar Container */}
       <aside
         id="app-sidebar"
-        className={`fixed lg:sticky top-0 lg:top-[5.25rem] left-0 z-40 lg:z-10 h-full lg:h-[calc(100vh-5.25rem)] w-60 bg-[#162744] text-slate-300 flex flex-col border-r border-[#22395d] transition-transform duration-200 ease-in-out select-none ${
+        className={`fixed lg:sticky top-14 left-0 z-40 lg:z-10 h-[calc(100dvh-3.5rem)] lg:h-[calc(100vh-3.5rem)] w-60 bg-[#162744] text-slate-300 flex flex-col border-r border-[#22395d] transition-transform duration-200 ease-in-out select-none ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >

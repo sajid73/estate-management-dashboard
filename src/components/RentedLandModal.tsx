@@ -118,7 +118,8 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
           item.clientName.toLowerCase().includes(term) ||
           item.mouza.toLowerCase().includes(term) ||
           item.category.toLowerCase().includes(term) ||
-          item.landAmount.toLowerCase().includes(term);
+          item.landAmount.toLowerCase().includes(term) ||
+          item.installmentStatus.toLowerCase().includes(term);
         if (!matches) return false;
       }
 

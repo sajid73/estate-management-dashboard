@@ -1,3 +1,9 @@
+export interface NonCommercialCategorySummary {
+  acre: string;
+  plots: number;
+  description: string;
+}
+
 export interface EstateHierarchy {
   totalLand: {
     acre: string;
@@ -15,12 +21,20 @@ export interface EstateHierarchy {
     };
     nonCommercial: {
       acre: string;
+      categories: {
+        cpaOccupied: NonCommercialCategorySummary;
+        govtOrganizational: NonCommercialCategorySummary;
+        occupiedLand: NonCommercialCategorySummary;
+        infrastructureWaterways: NonCommercialCategorySummary;
+        unusableLand: NonCommercialCategorySummary;
+      };
     };
   };
 }
 
 export type AssetType = 'Leased' | 'Rented';
 export type AssetTypeFilter = 'All' | 'Leased' | 'Rented';
+export type InstallmentStatus = 'Paid' | 'Unpaid';
 
 export type AssetCategory =
   | 'Shop'
@@ -51,6 +65,43 @@ export interface RentedAsset {
   category: AssetCategory;
   agreementDate: string;
   renewableDate: string;
+  latitude: number;
+  longitude: number;
+  installmentStatus: InstallmentStatus;
+  dueAmount: number;
+  dueMonths: number;
+}
+
+export type VacantStatus = 'Ready for Tender' | 'Under Survey' | 'Tender Scheduled' | 'Available for Lease';
+
+export interface VacantAsset {
+  id: string;
+  plotName: string;
+  plotCode: string;
+  landAmount: string;
+  mouza: MouzaLocation;
+  category: AssetCategory;
+  zoning: string;
+  status: VacantStatus;
+  latitude: number;
+  longitude: number;
+}
+
+export type NonCommercialCategoryName =
+  | 'CPA-Occupied Land'
+  | 'Govt. / Organizational Land'
+  | 'Occupied Land'
+  | 'Infrastructure & Waterways'
+  | 'Unusable Land';
+
+export interface NonCommercialAsset {
+  id: string;
+  category: NonCommercialCategoryName;
+  plotName: string;
+  departmentOrOccupant: string;
+  landAmount: string;
+  mouza: MouzaLocation;
+  currentUsage: string;
   latitude: number;
   longitude: number;
 }

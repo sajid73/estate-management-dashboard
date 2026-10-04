@@ -15,6 +15,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '14 Jan 2026',
     latitude: 22.3274,
     longitude: 91.8152,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-002',
@@ -27,6 +30,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '02 Mar 2025',
     latitude: 22.3185,
     longitude: 91.8054,
+    installmentStatus: 'Unpaid',
+    dueAmount: 85000,
+    dueMonths: 2,
   },
   {
     id: 'lease-003',
@@ -39,6 +45,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '10 Sep 2026',
     latitude: 22.3128,
     longitude: 91.7985,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-004',
@@ -51,6 +60,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '04 Feb 2027',
     latitude: 22.2882,
     longitude: 91.7891,
+    installmentStatus: 'Unpaid',
+    dueAmount: 45000,
+    dueMonths: 1,
   },
   {
     id: 'lease-005',
@@ -63,6 +75,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '11 Aug 2026',
     latitude: 22.3364,
     longitude: 91.7682,
+    installmentStatus: 'Unpaid',
+    dueAmount: 135000,
+    dueMonths: 3,
   },
   {
     id: 'lease-006',
@@ -75,6 +90,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '19 May 2025',
     latitude: 22.3218,
     longitude: 91.8089,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-007',
@@ -87,6 +105,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '17 Jul 2026',
     latitude: 22.3421,
     longitude: 91.7745,
+    installmentStatus: 'Unpaid',
+    dueAmount: 90000,
+    dueMonths: 2,
   },
   {
     id: 'lease-008',
@@ -99,6 +120,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '31 Oct 2025',
     latitude: 22.3298,
     longitude: 91.8176,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-009',
@@ -111,6 +135,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '09 Jun 2028',
     latitude: 22.3115,
     longitude: 91.7712,
+    installmentStatus: 'Unpaid',
+    dueAmount: 160000,
+    dueMonths: 4,
   },
   {
     id: 'lease-010',
@@ -123,6 +150,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '24 Oct 2026',
     latitude: 22.2795,
     longitude: 91.7824,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-011',
@@ -135,6 +165,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '13 Apr 2026',
     latitude: 22.3789,
     longitude: 91.7612,
+    installmentStatus: 'Unpaid',
+    dueAmount: 38000,
+    dueMonths: 1,
   },
   {
     id: 'lease-012',
@@ -147,6 +180,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '01 Feb 2027',
     latitude: 22.3082,
     longitude: 91.8014,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-013',
@@ -159,6 +195,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '18 Aug 2025',
     latitude: 22.3845,
     longitude: 91.7582,
+    installmentStatus: 'Unpaid',
+    dueAmount: 175000,
+    dueMonths: 3,
   },
   {
     id: 'lease-014',
@@ -171,6 +210,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '11 Dec 2026',
     latitude: 22.3164,
     longitude: 91.8041,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-015',
@@ -183,6 +225,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '07 Jan 2027',
     latitude: 22.3482,
     longitude: 91.7791,
+    installmentStatus: 'Unpaid',
+    dueAmount: 52000,
+    dueMonths: 2,
   },
   {
     id: 'lease-016',
@@ -195,6 +240,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '21 Mar 2027',
     latitude: 22.3105,
     longitude: 91.7962,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-017',
@@ -207,6 +255,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '15 Jun 2028',
     latitude: 22.3465,
     longitude: 91.7715,
+    installmentStatus: 'Unpaid',
+    dueAmount: 110000,
+    dueMonths: 2,
   },
   {
     id: 'lease-018',
@@ -219,6 +270,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '04 Sep 2026',
     latitude: 22.2742,
     longitude: 91.7865,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-019',
@@ -231,6 +285,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '13 Nov 2027',
     latitude: 22.3088,
     longitude: 91.7674,
+    installmentStatus: 'Unpaid',
+    dueAmount: 76000,
+    dueMonths: 1,
   },
   {
     id: 'lease-020',
@@ -243,6 +300,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '31 Jan 2029',
     latitude: 22.3142,
     longitude: 91.8085,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-021',
@@ -255,6 +315,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '10 May 2026',
     latitude: 22.3815,
     longitude: 91.7645,
+    installmentStatus: 'Unpaid',
+    dueAmount: 62000,
+    dueMonths: 2,
   },
   {
     id: 'lease-022',
@@ -267,6 +330,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '18 Oct 2025',
     latitude: 22.3325,
     longitude: 91.8142,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-023',
@@ -279,6 +345,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '06 Dec 2026',
     latitude: 22.3395,
     longitude: 91.7642,
+    installmentStatus: 'Unpaid',
+    dueAmount: 58000,
+    dueMonths: 2,
   },
   {
     id: 'lease-024',
@@ -291,6 +360,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '27 Feb 2027',
     latitude: 22.3065,
     longitude: 91.8045,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'lease-025',
@@ -303,6 +375,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '02 Aug 2026',
     latitude: 22.3255,
     longitude: 91.8115,
+    installmentStatus: 'Unpaid',
+    dueAmount: 190000,
+    dueMonths: 3,
   },
 
   // ==========================================
@@ -319,6 +394,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '31 Dec 2025',
     latitude: 22.3262,
     longitude: 91.8145,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-002',
@@ -331,6 +409,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '14 Mar 2025',
     latitude: 22.3142,
     longitude: 91.8021,
+    installmentStatus: 'Unpaid',
+    dueAmount: 32000,
+    dueMonths: 2,
   },
   {
     id: 'rent-003',
@@ -343,6 +424,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '09 Jun 2026',
     latitude: 22.3285,
     longitude: 91.8182,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-004',
@@ -355,6 +439,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '04 May 2026',
     latitude: 22.3245,
     longitude: 91.8214,
+    installmentStatus: 'Unpaid',
+    dueAmount: 48000,
+    dueMonths: 3,
   },
   {
     id: 'rent-005',
@@ -367,6 +454,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '19 Sep 2025',
     latitude: 22.3195,
     longitude: 91.8072,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-006',
@@ -379,6 +469,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '31 Oct 2026',
     latitude: 22.2845,
     longitude: 91.7852,
+    installmentStatus: 'Unpaid',
+    dueAmount: 24000,
+    dueMonths: 1,
   },
   {
     id: 'rent-007',
@@ -391,6 +484,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '13 Feb 2025',
     latitude: 22.3382,
     longitude: 91.7654,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-008',
@@ -403,6 +499,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '17 Apr 2026',
     latitude: 22.3148,
     longitude: 91.7735,
+    installmentStatus: 'Unpaid',
+    dueAmount: 36000,
+    dueMonths: 2,
   },
   {
     id: 'rent-009',
@@ -415,6 +514,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '27 Jul 2025',
     latitude: 22.3312,
     longitude: 91.8164,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-010',
@@ -427,6 +529,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '08 Oct 2026',
     latitude: 22.3112,
     longitude: 91.7995,
+    installmentStatus: 'Unpaid',
+    dueAmount: 16000,
+    dueMonths: 1,
   },
   {
     id: 'rent-011',
@@ -439,6 +544,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '11 Aug 2026',
     latitude: 22.3812,
     longitude: 91.7594,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-012',
@@ -451,6 +559,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '21 Mar 2026',
     latitude: 22.3452,
     longitude: 91.7762,
+    installmentStatus: 'Unpaid',
+    dueAmount: 29000,
+    dueMonths: 2,
   },
   {
     id: 'rent-013',
@@ -463,6 +574,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '31 Dec 2029',
     latitude: 22.3225,
     longitude: 91.8035,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-014',
@@ -475,6 +589,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '16 Jun 2026',
     latitude: 22.3175,
     longitude: 91.8062,
+    installmentStatus: 'Unpaid',
+    dueAmount: 34000,
+    dueMonths: 2,
   },
   {
     id: 'rent-015',
@@ -487,6 +604,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '03 Sep 2025',
     latitude: 22.2815,
     longitude: 91.7874,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-016',
@@ -499,6 +619,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '11 Jan 2026',
     latitude: 22.3251,
     longitude: 91.8134,
+    installmentStatus: 'Unpaid',
+    dueAmount: 14000,
+    dueMonths: 1,
   },
   {
     id: 'rent-017',
@@ -511,6 +634,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '14 May 2025',
     latitude: 22.3135,
     longitude: 91.8005,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-018',
@@ -523,6 +649,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '08 Feb 2026',
     latitude: 22.3345,
     longitude: 91.7665,
+    installmentStatus: 'Unpaid',
+    dueAmount: 27000,
+    dueMonths: 2,
   },
   {
     id: 'rent-019',
@@ -535,6 +664,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '17 Nov 2025',
     latitude: 22.3132,
     longitude: 91.7754,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-020',
@@ -547,6 +679,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '30 Jun 2026',
     latitude: 22.3204,
     longitude: 91.8095,
+    installmentStatus: 'Unpaid',
+    dueAmount: 9500,
+    dueMonths: 1,
   },
   {
     id: 'rent-021',
@@ -559,6 +694,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '23 Mar 2025',
     latitude: 22.3292,
     longitude: 91.8158,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-022',
@@ -571,6 +709,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '13 Aug 2026',
     latitude: 22.3440,
     longitude: 91.7775,
+    installmentStatus: 'Unpaid',
+    dueAmount: 43000,
+    dueMonths: 3,
   },
   {
     id: 'rent-023',
@@ -583,6 +724,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '04 Dec 2025',
     latitude: 22.3832,
     longitude: 91.7605,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
   {
     id: 'rent-024',
@@ -595,6 +739,9 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '09 Feb 2027',
     latitude: 22.2828,
     longitude: 91.7845,
+    installmentStatus: 'Unpaid',
+    dueAmount: 22000,
+    dueMonths: 2,
   },
   {
     id: 'rent-025',
@@ -607,5 +754,8 @@ export const rentedLandData: RentedAsset[] = [
     renewableDate: '29 Apr 2026',
     latitude: 22.3155,
     longitude: 91.8038,
+    installmentStatus: 'Paid',
+    dueAmount: 0,
+    dueMonths: 0,
   },
 ];

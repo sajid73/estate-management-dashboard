@@ -216,6 +216,8 @@ export const EstateMap: React.FC<EstateMapProps> = ({
               <div><strong>Mouza:</strong> ${asset.mouza}</div>
               <div><strong>Agreement Date:</strong> ${asset.agreementDate}</div>
               <div><strong>Renewable Date:</strong> ${asset.renewableDate}</div>
+              <div><strong>Installment Fee:</strong> <span style="font-weight: 700; color: ${asset.installmentStatus === 'Paid' ? '#059669' : '#e11d48'};">${asset.installmentStatus}</span></div>
+              <div><strong>Due Amount:</strong> <span style="font-weight: 700; color: ${asset.dueAmount > 0 ? '#b91c1c' : '#475569'};">${asset.dueAmount > 0 ? `${asset.dueAmount.toLocaleString()} BDT (${asset.dueMonths} ${asset.dueMonths === 1 ? 'month' : 'months'})` : '0 BDT'}</span></div>
             </div>
           </div>
         `;

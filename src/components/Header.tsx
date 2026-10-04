@@ -128,18 +128,6 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar }) => {
           </div>
         </div>
       </div>
-
-      {/* Sub Header: ALL NEWS ticker bar from screenshot */}
-      <div className="bg-[#0f1d33] px-3 sm:px-6 py-1 flex items-center text-xs text-slate-300 border-b border-[#22395d]">
-        <span className="font-bold text-slate-200 tracking-wider text-[11px] uppercase whitespace-nowrap mr-3">
-          ALL NEWS :
-        </span>
-        <div className="overflow-hidden whitespace-nowrap text-slate-300 text-[11px] font-normal">
-          <span className="inline-block animate-pulse">
-            Chittagong Port Authority Estate Management Land Allocation & Lease Status live portal.
-          </span>
-        </div>
-      </div>
     </header>
   );
 };
