@@ -175,23 +175,33 @@ export const RentedLandFilters: React.FC<RentedLandFiltersProps> = ({
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
             <span>Renewable Date</span>
           </label>
-          <div className="grid grid-cols-2 gap-1">
-            <input
-              id="filter-date-from"
-              type="date"
-              value={dateFrom}
-              onChange={(e) => onDateFromChange(e.target.value)}
-              className="w-full px-1.5 py-1 bg-white border border-slate-300 rounded-md text-[11px] text-slate-700 focus:outline-hidden focus:border-blue-500 h-[34px]"
-              title="Renewable From"
-            />
-            <input
-              id="filter-date-to"
-              type="date"
-              value={dateTo}
-              onChange={(e) => onDateToChange(e.target.value)}
-              className="w-full px-1.5 py-1 bg-white border border-slate-300 rounded-md text-[11px] text-slate-700 focus:outline-hidden focus:border-blue-500 h-[34px]"
-              title="Renewable To"
-            />
+          <div className="grid grid-cols-2 gap-1.5">
+            <div>
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-0.5">
+                From
+              </span>
+              <input
+                id="filter-date-from"
+                type="date"
+                value={dateFrom}
+                onChange={(e) => onDateFromChange(e.target.value)}
+                className="w-full px-1.5 py-1 bg-white border border-slate-300 rounded-md text-[11px] text-slate-700 focus:outline-hidden focus:border-blue-500 h-[30px]"
+                title="Renewable Date From"
+              />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-0.5">
+                To
+              </span>
+              <input
+                id="filter-date-to"
+                type="date"
+                value={dateTo}
+                onChange={(e) => onDateToChange(e.target.value)}
+                className="w-full px-1.5 py-1 bg-white border border-slate-300 rounded-md text-[11px] text-slate-700 focus:outline-hidden focus:border-blue-500 h-[30px]"
+                title="Renewable Date To"
+              />
+            </div>
           </div>
         </div>
 

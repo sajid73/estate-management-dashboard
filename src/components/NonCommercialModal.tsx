@@ -151,45 +151,47 @@ export const NonCommercialModal: React.FC<NonCommercialModalProps> = ({
 
         {/* Modal Body */}
         <div className="flex-1 flex flex-col p-2 sm:p-4 overflow-y-auto lg:overflow-hidden bg-slate-50 gap-2 sm:gap-3 min-h-0">
-          {/* Category Tabs (High Visibility & Contrast) */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-200/90 rounded-lg border border-slate-300 scrollbar-thin">
-              {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    id={`tab-non-comm-${cat.id.toLowerCase().replace(/[\s/.]/g, '-')}`}
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(cat.id);
-                      setSelectedAsset(null);
-                    }}
-                    className={`whitespace-nowrap flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#162744] text-white shadow-xs'
-                        : 'bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-slate-300/80 shadow-2xs'
-                    }`}
-                  >
-                    <span>{cat.label}</span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+          {/* Category Tabs (High Visibility & Centered) */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div className="flex-1 flex justify-center w-full overflow-x-auto">
+              <div className="flex items-center gap-1.5 p-1.5 bg-slate-200/90 rounded-lg border border-slate-300 scrollbar-thin">
+                {CATEGORIES.map((cat) => {
+                  const isActive = activeCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      id={`tab-non-comm-${cat.id.toLowerCase().replace(/[\s/.]/g, '-')}`}
+                      type="button"
+                      onClick={() => {
+                        setActiveCategory(cat.id);
+                        setSelectedAsset(null);
+                      }}
+                      className={`whitespace-nowrap flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-slate-200 text-slate-800'
+                          ? 'bg-[#162744] text-white shadow-xs'
+                          : 'bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-slate-300/80 shadow-2xs'
                       }`}
                     >
-                      {cat.countAcre}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span>{cat.label}</span>
+                      <span
+                        className={`text-[11px] px-1.5 py-0.2 rounded-full font-black ${
+                          isActive
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-slate-200 text-slate-800'
+                        }`}
+                      >
+                        {cat.countAcre}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Mobile View Switcher: Table vs Map */}
             <div
               id="mobile-view-toggle-non-comm"
-              className="flex lg:hidden items-center p-0.5 bg-slate-200/90 rounded-lg self-start sm:self-auto gap-0.5"
+              className="flex lg:hidden items-center p-0.5 bg-slate-200/90 rounded-lg self-center sm:self-auto gap-0.5 shrink-0"
             >
               <button
                 type="button"

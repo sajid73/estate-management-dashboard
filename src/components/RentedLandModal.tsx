@@ -212,22 +212,24 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
         {/* Modal Body */}
         <div className="flex-1 flex flex-col p-2 sm:p-4 overflow-y-auto lg:overflow-hidden bg-slate-50 gap-2 sm:gap-3 min-h-0">
           {/* Top Controls: Asset Type Tabs + Mobile View Switcher (Table vs Map) */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <AssetTypeTabs
-              activeType={activeAssetType}
-              onChangeType={(type) => {
-                setActiveAssetType(type);
-                setSelectedAsset(null);
-              }}
-              allCount={allCount}
-              leasedCount={leasedCount}
-              rentedCount={rentedCount}
-            />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div className="flex-1 flex justify-center w-full">
+              <AssetTypeTabs
+                activeType={activeAssetType}
+                onChangeType={(type) => {
+                  setActiveAssetType(type);
+                  setSelectedAsset(null);
+                }}
+                allCount={allCount}
+                leasedCount={leasedCount}
+                rentedCount={rentedCount}
+              />
+            </div>
 
             {/* Mobile View Switcher: Table vs Map (Visible on mobile/tablet screens only) */}
             <div
               id="mobile-view-toggle"
-              className="flex lg:hidden items-center p-0.5 bg-slate-200/90 rounded-lg self-start sm:self-auto gap-0.5"
+              className="flex lg:hidden items-center p-0.5 bg-slate-200/90 rounded-lg self-center sm:self-auto gap-0.5 shrink-0"
             >
               <button
                 id="btn-mobile-view-table"

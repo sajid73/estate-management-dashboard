@@ -7,9 +7,9 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Inbox,
-  Building2,
-  ShieldAlert,
-  Landmark,
+  Info,
+  X,
+  TreePine,
 } from 'lucide-react';
 
 interface NonCommercialTableProps {
@@ -26,8 +26,9 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
   onSelectAssetForMap,
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [detailAsset, setDetailAsset] = useState<NonCommercialAsset | null>(null);
 
-  // Reset to page 1 whenever assets list changes (e.g. search/filter changes)
+  // Reset to page 1 whenever assets list changes
   useEffect(() => {
     setCurrentPage(1);
   }, [assets]);
@@ -58,7 +59,7 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs">
+    <div className="flex flex-col h-full bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs relative">
       {/* Table Sub-header: Count Summary */}
       <div className="px-3 py-2 border-b border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
         <div className="text-slate-700 font-semibold">
@@ -74,19 +75,20 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
         <table className="w-full min-w-[850px] text-left text-xs border-collapse">
           <thead className="sticky top-0 bg-[#162744] text-white font-bold uppercase tracking-wider text-[10px] border-b border-[#22395d] z-10 shadow-xs">
             <tr>
-              <th className="py-2.5 px-3 min-w-[190px]">1. Plot / Installation Name</th>
-              <th className="py-2.5 px-2.5 min-w-[130px]">2. Category</th>
-              <th className="py-2.5 px-2.5 min-w-[150px]">3. Department / Occupant</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">4. Mouza</th>
-              <th className="py-2.5 px-2.5 whitespace-nowrap">5. Land Amount</th>
-              <th className="py-2.5 px-3 min-w-[200px]">6. Usage / Description</th>
-              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">7. Map</th>
+              <th className="py-2.5 px-3 min-w-[190px]">Plot / Installation Name</th>
+              <th className="py-2.5 px-2.5 min-w-[130px]">Category</th>
+              <th className="py-2.5 px-2.5 min-w-[150px]">Department / Occupant</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Mouza</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Land Amount</th>
+              <th className="py-2.5 px-3 min-w-[200px]">Usage / Description</th>
+              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Details</th>
+              <th className="py-2.5 px-2.5 text-center whitespace-nowrap">Map</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200">
             {paginatedAssets.length === 0 ? (
               <tr>
-                <td colSpan={7} className="text-center py-12 text-slate-400">
+                <td colSpan={8} className="text-center py-12 text-slate-400">
                   <Inbox className="w-7 h-7 mx-auto mb-1.5 opacity-40" />
                   <span className="text-xs">No matching non-commercial plots found. Adjust filters or search.</span>
                 </td>
@@ -105,7 +107,7 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                     }`}
                     onClick={() => onSelectAssetForMap(row)}
                   >
-                    {/* 1. Plot Name */}
+                    {/* Plot Name */}
                     <td className="py-2.5 px-3">
                       <div className="font-bold text-slate-900 text-xs leading-tight">
                         {row.plotName}
@@ -115,7 +117,7 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                       </div>
                     </td>
 
-                    {/* 2. Category */}
+                    {/* Category */}
                     <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(
@@ -126,14 +128,14 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                       </span>
                     </td>
 
-                    {/* 3. Department / Occupant */}
+                    {/* Department / Occupant */}
                     <td className="py-2.5 px-2.5">
                       <div className="text-slate-800 font-semibold text-[11px] leading-tight">
                         {row.departmentOrOccupant}
                       </div>
                     </td>
 
-                    {/* 4. Mouza */}
+                    {/* Mouza */}
                     <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1 text-slate-700 font-medium text-[11px]">
                         <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
@@ -141,21 +143,37 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                       </span>
                     </td>
 
-                    {/* 5. Land Amount */}
+                    {/* Land Amount */}
                     <td className="py-2.5 px-2.5 whitespace-nowrap">
                       <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded text-[11px] border border-slate-200">
                         {row.landAmount}
                       </span>
                     </td>
 
-                    {/* 6. Current Usage / Description */}
+                    {/* Current Usage / Description */}
                     <td className="py-2.5 px-3">
                       <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
                         {row.currentUsage}
                       </p>
                     </td>
 
-                    {/* 7. Map View Button */}
+                    {/* Details Column */}
+                    <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setDetailAsset(row);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-md transition-all cursor-pointer bg-slate-100 hover:bg-[#162744] text-slate-700 hover:text-white border border-slate-300 shadow-2xs"
+                        title={`View details for ${row.plotName}`}
+                      >
+                        <Info className="w-3.5 h-3.5" />
+                        <span>Details</span>
+                      </button>
+                    </td>
+
+                    {/* Map View Button */}
                     <td className="py-2.5 px-2.5 text-center whitespace-nowrap">
                       <button
                         id={`btn-view-non-comm-map-${row.id}`}
@@ -234,6 +252,110 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Small Details Popup Dialog */}
+      {detailAsset && (
+        <div
+          className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/50 backdrop-blur-2xs"
+          onClick={() => setDetailAsset(null)}
+        >
+          <div
+            className="bg-white rounded-xl shadow-2xl border border-slate-300 w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="non-comm-details-title"
+          >
+            {/* Popup Header */}
+            <div className="px-4 py-3 bg-[#162744] text-white flex items-center justify-between border-b border-[#22395d]">
+              <div className="flex items-center gap-2">
+                <TreePine className="w-4 h-4 text-emerald-400" />
+                <h3 id="non-comm-details-title" className="text-sm font-bold tracking-tight">
+                  Plot Details
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDetailAsset(null)}
+                className="text-slate-300 hover:text-white p-1 rounded-md transition-colors cursor-pointer"
+                aria-label="Close details"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Popup Content */}
+            <div className="p-4 space-y-3 text-xs text-slate-700">
+              <div className="border-b border-slate-100 pb-2">
+                <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                  Plot / Installation Name
+                </div>
+                <div className="text-base font-extrabold text-slate-900 mt-0.5">
+                  {detailAsset.plotName}
+                </div>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(detailAsset.category)}`}>
+                    {detailAsset.category}
+                  </span>
+                  <span className="text-[10px] text-slate-400 font-mono">
+                    #{detailAsset.id}
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">Land Amount</div>
+                  <div className="text-sm font-black text-slate-900">{detailAsset.landAmount}</div>
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">Mouza Location</div>
+                  <div className="text-sm font-bold text-slate-800 flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                    {detailAsset.mouza}
+                  </div>
+                </div>
+                <div className="col-span-2">
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">Department / Occupant</div>
+                  <div className="font-semibold text-slate-800">{detailAsset.departmentOrOccupant}</div>
+                </div>
+              </div>
+
+              <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                <div className="text-[10px] font-bold text-slate-400 uppercase mb-1">Current Usage / Description</div>
+                <p className="text-slate-700 leading-relaxed">{detailAsset.currentUsage}</p>
+                <div className="text-[10px] text-slate-400 font-mono mt-2 pt-2 border-t border-slate-200">
+                  Coordinates: {detailAsset.latitude.toFixed(4)}, {detailAsset.longitude.toFixed(4)}
+                </div>
+              </div>
+            </div>
+
+            {/* Popup Footer */}
+            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => {
+                  const target = detailAsset;
+                  setDetailAsset(null);
+                  onSelectAssetForMap(target);
+                }}
+                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-md text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Locate on Map</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDetailAsset(null)}
+                className="px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-md text-xs transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

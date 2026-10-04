@@ -23,7 +23,7 @@ export const AssetTypeTabs: React.FC<AssetTypeTabsProps> = ({
   ];
 
   return (
-    <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-200/90 rounded-lg border border-slate-300 scrollbar-thin">
+    <div className="flex items-center justify-center gap-2 p-1.5 bg-slate-200/90 rounded-xl border border-slate-300 shadow-2xs mx-auto">
       {tabs.map((tab) => {
         const isActive = activeType === tab.id;
         return (
@@ -32,7 +32,7 @@ export const AssetTypeTabs: React.FC<AssetTypeTabsProps> = ({
             id={`tab-asset-${tab.id.toLowerCase()}`}
             type="button"
             onClick={() => onChangeType(tab.id)}
-            className={`whitespace-nowrap flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
+            className={`whitespace-nowrap flex items-center gap-2 px-4 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-bold transition-all cursor-pointer ${
               isActive
                 ? 'bg-[#162744] text-white shadow-xs'
                 : 'bg-white text-slate-800 hover:bg-slate-100 hover:text-slate-950 border border-slate-300/80 shadow-2xs'
@@ -40,7 +40,7 @@ export const AssetTypeTabs: React.FC<AssetTypeTabsProps> = ({
           >
             <span>{tab.label}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+              className={`text-xs px-2 py-0.5 rounded-full font-black ${
                 isActive
                   ? 'bg-blue-600 text-white'
                   : 'bg-slate-200 text-slate-800'
