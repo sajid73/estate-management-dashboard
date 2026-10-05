@@ -154,8 +154,8 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
           </div>
         </div>
 
-        {/* Center: ONLY THIS TEXT: “Total Land : 3,056 acre” */}
-        <div className="flex-1 text-center px-2">
+        {/* Centered Total Land Title */}
+        <div className="flex-1 flex items-center justify-center text-center px-2">
           <span
             id="total-estate-value"
             className="text-base sm:text-xl md:text-2xl font-black text-white tracking-wide uppercase drop-shadow-xs"
@@ -216,14 +216,14 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                 </div>
               </div>
 
-              {/* Centered Commercial Title + Badge */}
-              <div className="flex-1 flex items-center justify-center gap-2.5 text-center px-2">
-                <span className="text-sm sm:text-base font-extrabold text-teal-950">
+              {/* Commercial Title + Badge (Indented from left, not completely at the left) */}
+              <div className="flex-1 flex items-center justify-start gap-2.5 text-left ml-[4%] sm:ml-[8%]">
+                <span className="text-sm sm:text-base font-extrabold text-teal-950 whitespace-nowrap">
                   Commercial :
                 </span>
                 <span
                   id="commercial-land-value"
-                  className="text-xs sm:text-sm font-black text-teal-950 bg-white border border-teal-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs"
+                  className="text-xs sm:text-sm font-black text-teal-950 bg-white border border-teal-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs whitespace-nowrap"
                 >
                   285 Acres
                 </span>
@@ -253,14 +253,14 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                     </div>
                   </div>
 
-                  {/* Center: Title + Badge */}
-                  <div className="flex-1 flex items-center justify-center gap-2.5 text-center px-2">
-                    <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-emerald-950 transition-colors">
+                  {/* Sub-category Middle Content: Left aligned with 15% left margin (50% reduction from 30%) */}
+                  <div className="flex-1 flex items-center justify-start gap-2.5 text-left ml-[6%] sm:ml-[12%] md:ml-[15%] min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-emerald-950 transition-colors whitespace-nowrap">
                       Already Rented :
                     </span>
                     <span
                       id="already-rented-land-value"
-                      className="text-xs sm:text-sm font-extrabold text-emerald-950 bg-white border border-emerald-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs"
+                      className="text-xs sm:text-sm font-extrabold text-emerald-950 bg-white border border-emerald-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs whitespace-nowrap"
                     >
                       190 Acres
                     </span>
@@ -298,14 +298,14 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                     </div>
                   </div>
 
-                  {/* Center: Title + Badge */}
-                  <div className="flex-1 flex items-center justify-center gap-2.5 text-center px-2">
-                    <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-amber-950 transition-colors">
+                  {/* Sub-category Middle Content: Left aligned with 15% left margin (50% reduction from 30%) */}
+                  <div className="flex-1 flex items-center justify-start gap-2.5 text-left ml-[6%] sm:ml-[12%] md:ml-[15%] min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-amber-950 transition-colors whitespace-nowrap">
                       Available / Vacant :
                     </span>
                     <span
                       id="available-vacant-land-value"
-                      className="text-xs sm:text-sm font-extrabold text-amber-950 bg-white border border-amber-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs"
+                      className="text-xs sm:text-sm font-extrabold text-amber-950 bg-white border border-amber-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs whitespace-nowrap"
                     >
                       80 Acres
                     </span>
@@ -361,14 +361,14 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                 </div>
               </div>
 
-              {/* Centered Non-Commercial Title + Badge */}
-              <div className="flex-1 flex items-center justify-center gap-2.5 text-center px-2">
-                <span className="text-sm sm:text-base font-extrabold text-slate-950">
+              {/* Non-Commercial Title + Badge (Indented from left, not completely at the left) */}
+              <div className="flex-1 flex items-center justify-start gap-2.5 text-left ml-[4%] sm:ml-[8%]">
+                <span className="text-sm sm:text-base font-extrabold text-slate-950 whitespace-nowrap">
                   Non-Commercial :
                 </span>
                 <span
                   id="non-commercial-land-value"
-                  className="text-xs sm:text-sm font-black text-slate-950 bg-white border border-slate-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs"
+                  className="text-xs sm:text-sm font-black text-slate-950 bg-white border border-slate-300 px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs whitespace-nowrap"
                 >
                   2,750 Acres
                 </span>
@@ -393,13 +393,13 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                     {/* Left: Icon */}
                     <div className="shrink-0">{cat.icon}</div>
 
-                    {/* Center: Title + Badge */}
-                    <div className="flex-1 flex items-center justify-center gap-2.5 text-center px-2">
-                      <span className={`text-sm sm:text-base font-bold ${cat.textClass} transition-colors`}>
+                    {/* Sub-category Middle Content: Left aligned with 15% left margin (50% reduction from 30%) */}
+                    <div className="flex-1 flex items-center justify-start gap-2.5 text-left ml-[6%] sm:ml-[12%] md:ml-[15%] min-w-0">
+                      <span className={`text-sm sm:text-base font-bold ${cat.textClass} transition-colors whitespace-nowrap`}>
                         {cat.name} :
                       </span>
                       <span
-                        className={`text-xs sm:text-sm font-extrabold px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs ${cat.badgeClass}`}
+                        className={`text-xs sm:text-sm font-extrabold px-3 py-0.5 sm:py-1 rounded-lg shadow-2xs ${cat.badgeClass} whitespace-nowrap`}
                       >
                         {cat.acre}
                       </span>

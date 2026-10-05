@@ -7,7 +7,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Inbox,
-  Eye,
+  Menu,
   X,
   Anchor,
   Landmark,
@@ -139,10 +139,6 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                           <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                           {row.mouza}
                         </span>
-                        <span className="text-slate-400">•</span>
-                        <span className="text-[10px] text-slate-400 font-mono">
-                          #{row.id}
-                        </span>
                       </div>
                     </td>
 
@@ -165,21 +161,9 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                       </div>
                     </td>
 
-                    {/* Combined Actions (Details & Map) */}
+                    {/* Combined Actions (Map first, Details 3-bar Menu second) */}
                     <td className="py-2 px-2 text-center whitespace-nowrap w-[76px]">
                       <div className="flex items-center justify-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setDetailAsset(row);
-                          }}
-                          className="p-1 rounded-md text-blue-600 hover:text-blue-800 hover:bg-blue-50 border border-blue-200 transition-colors cursor-pointer shadow-2xs"
-                          title="View Plot Details"
-                          aria-label="View Plot Details"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </button>
                         <button
                           type="button"
                           onClick={(e) => {
@@ -191,6 +175,18 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                           aria-label="Locate on Map"
                         >
                           <MapPin className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setDetailAsset(row);
+                          }}
+                          className="p-1 rounded-md text-blue-600 hover:text-blue-800 hover:bg-blue-50 border border-blue-200 transition-colors cursor-pointer shadow-2xs"
+                          title="View Plot Details"
+                          aria-label="View Plot Details"
+                        >
+                          <Menu className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </td>
@@ -298,9 +294,6 @@ export const NonCommercialTable: React.FC<NonCommercialTableProps> = ({
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(detailAsset.category)}`}>
                     {getNonCommCategoryIcon(detailAsset.category)}
                     {detailAsset.category}
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
-                    #{detailAsset.id}
                   </span>
                 </div>
               </div>
