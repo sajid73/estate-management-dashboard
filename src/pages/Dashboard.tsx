@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { LandHierarchy } from '../components/LandHierarchy';
+import { ExecutiveSummaryRow } from '../components/ExecutiveSummaryRow';
 import { RevenueDueChart } from '../components/RevenueDueChart';
 import { RentedLandModal } from '../components/RentedLandModal';
 import { VacantLandModal } from '../components/VacantLandModal';
@@ -23,29 +24,36 @@ export const Dashboard: React.FC = () => {
       {/* Breadcrumb Navigation */}
       <Breadcrumb />
 
-      {/* 1. Main Land Hierarchy Section */}
+      {/* Row 1: Main Land Hierarchy Section */}
       <LandHierarchy
         onOpenAlreadyRented={() => setIsCommercialModalOpen(true)}
         onOpenAvailableVacant={() => setIsVacantModalOpen(true)}
         onOpenNonCommercial={handleOpenNonCommercial}
       />
 
-      {/* 2. Monthly Revenue & Due Chart Section */}
+      {/* Row 2: Executive 2-Section Visuals (Left: Category Tree, Right: Last 4 Months Revenue) */}
+      <ExecutiveSummaryRow
+        onOpenAlreadyRented={() => setIsCommercialModalOpen(true)}
+        onOpenAvailableVacant={() => setIsVacantModalOpen(true)}
+        onOpenNonCommercial={handleOpenNonCommercial}
+      />
+
+      {/* Row 3: Monthly Revenue & Due Chart Section */}
       <RevenueDueChart />
 
-      {/* 3. Modal: Commercial - Already Rented (Land & Asset Details) */}
+      {/* Modal: Commercial - Already Rented (Land & Asset Details) */}
       <RentedLandModal
         isOpen={isCommercialModalOpen}
         onClose={() => setIsCommercialModalOpen(false)}
       />
 
-      {/* 4. Modal: Commercial - Available / Vacant (Land & Tender Details) */}
+      {/* Modal: Commercial - Available / Vacant (Land & Tender Details) */}
       <VacantLandModal
         isOpen={isVacantModalOpen}
         onClose={() => setIsVacantModalOpen(false)}
       />
 
-      {/* 5. Modal: Non-Commercial (CPA, Govt., Occupied, Waterways, Unusable) */}
+      {/* Modal: Non-Commercial (CPA, Govt., Occupied, Waterways, Unusable) */}
       <NonCommercialModal
         isOpen={isNonCommercialModalOpen}
         onClose={() => setIsNonCommercialModalOpen(false)}
