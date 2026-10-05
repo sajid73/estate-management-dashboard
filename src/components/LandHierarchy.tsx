@@ -164,15 +164,15 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
           </span>
         </div>
 
-        {/* Right: Details / Hide button */}
-        <div className="shrink-0 flex items-center gap-2">
+        {/* Right: Details / Hide button with fixed width to prevent text shift */}
+        <div className="shrink-0 flex items-center justify-end">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setIsTotalEstateExpanded(!isTotalEstateExpanded);
             }}
-            className="px-3.5 sm:px-4.5 py-1.5 bg-white hover:bg-blue-50 text-blue-700 font-extrabold rounded-lg text-xs sm:text-sm shadow-2xs transition-colors cursor-pointer border border-white"
+            className="w-20 sm:w-24 py-1.5 bg-white hover:bg-blue-50 text-blue-700 font-extrabold rounded-lg text-xs sm:text-sm shadow-2xs transition-colors cursor-pointer border border-white text-center select-none"
           >
             {isTotalEstateExpanded ? 'Hide' : 'Details'}
           </button>
@@ -229,7 +229,7 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                 </span>
               </div>
 
-              <div className="shrink-0 text-xs text-teal-800 font-bold">
+              <div className="shrink-0 text-xs text-teal-800 font-bold w-14 text-right select-none">
                 {isCommercialExpanded ? 'Hide' : 'Expand'}
               </div>
             </div>
@@ -374,7 +374,7 @@ export const LandHierarchy: React.FC<LandHierarchyProps> = ({
                 </span>
               </div>
 
-              <div className="shrink-0 text-xs text-slate-700 font-bold">
+              <div className="shrink-0 text-xs text-slate-700 font-bold w-14 text-right select-none">
                 {isNonCommercialExpanded ? 'Hide' : 'Expand'}
               </div>
             </div>
