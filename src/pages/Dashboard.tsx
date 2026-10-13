@@ -24,12 +24,12 @@ export const Dashboard: React.FC = () => {
       {/* Breadcrumb Navigation */}
       <Breadcrumb />
 
-      {/* Row 1: Main Land Hierarchy Section */}
-      <LandHierarchy
+      {/* Row 1: Main Land Hierarchy Section (Temporarily hidden - preserved for future restoration) */}
+      {/* <LandHierarchy
         onOpenAlreadyRented={() => setIsCommercialModalOpen(true)}
         onOpenAvailableVacant={() => setIsVacantModalOpen(true)}
         onOpenNonCommercial={handleOpenNonCommercial}
-      />
+      /> */}
 
       {/* Row 2: Executive 2-Section Visuals (Left: Category Tree, Right: Last 4 Months Revenue) */}
       <ExecutiveSummaryRow
@@ -38,8 +38,8 @@ export const Dashboard: React.FC = () => {
         onOpenNonCommercial={handleOpenNonCommercial}
       />
 
-      {/* Row 3: Monthly Revenue & Due Chart Section */}
-      <RevenueDueChart />
+      {/* Row 3: Monthly Revenue & Due Chart Section (Temporarily hidden - preserved for future restoration) */}
+      {/* <RevenueDueChart /> */}
 
       {/* Modal: Commercial - Already Rented (Land & Asset Details) */}
       <RentedLandModal

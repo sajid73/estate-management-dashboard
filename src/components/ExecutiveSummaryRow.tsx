@@ -57,27 +57,11 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
       <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 sm:p-3.5 flex flex-col justify-between">
         {/* Tree Visual Container: Complete Overview Without Clicking */}
         <div className="p-2.5 sm:p-3 bg-slate-50/90 rounded-xl border border-slate-200 flex-1 flex flex-col justify-between">
-          {/* LEVEL 1: ROOT NODE (Total Land: 3,056 Acre) */}
-          <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-linear-to-r from-[#162744] via-[#1e3a6a] to-[#162744] text-white shadow-xs border border-blue-900/40">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-white/20 border border-white/30 flex items-center justify-center text-white shrink-0">
-                <Landmark className="w-3.5 h-3.5" />
-              </div>
-              <div>
-                <div className="text-[9px] text-blue-200 uppercase font-bold tracking-wider leading-none">
-                  Total Port Estate Base
-                </div>
-                <div className="text-xs sm:text-sm font-black tracking-wide leading-tight">
-                  Chittagong Port Land
-                </div>
-              </div>
-            </div>
-            <div className="text-right">
-              <div className="text-xs sm:text-sm font-black text-amber-300">
-                3,056 Acre
-              </div>
-              <div className="text-[9px] text-blue-200 font-semibold leading-none">100% Allocation</div>
-            </div>
+          {/* LEVEL 1: ROOT NODE (Total Land : 3,056 Acre) */}
+          <div className="flex items-center justify-center px-4 py-2 rounded-lg bg-linear-to-r from-[#162744] via-[#1e3a6a] to-[#162744] text-white shadow-xs border border-blue-900/40 text-center">
+            <span className="text-xs sm:text-sm font-black tracking-wide">
+              Total Land : 3,056 Acre
+            </span>
           </div>
 
           {/* TREE TRUNK & BRANCHES */}
