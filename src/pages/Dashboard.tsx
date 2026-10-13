@@ -20,7 +20,7 @@ export const Dashboard: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-3 pb-4">
       {/* Breadcrumb Navigation */}
       <Breadcrumb />
 
