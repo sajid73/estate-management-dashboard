@@ -38,12 +38,16 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
   onOpenAvailableVacant,
   onOpenNonCommercial,
 }) => {
-  // Extract only the last 4 months (September, October, November, December)
-  const last4MonthsData = monthlyRevenueData.slice(-4);
+  // Extract last 6 months (July to December)
+  const last6MonthsData = monthlyRevenueData.slice(-6);
 
-  // Calculate 4-month executive metrics
-  const total4MonthsRevenue = last4MonthsData.reduce((acc, curr) => acc + curr.revenue, 0);
-  const avgMonthlyRevenue = Math.round(total4MonthsRevenue / last4MonthsData.length);
+  // Calculate 6-month executive metrics
+  const total6MonthsRevenue = last6MonthsData.reduce((acc, curr) => acc + curr.revenue, 0);
+  const avgMonthlyRevenue = Math.round(total6MonthsRevenue / last6MonthsData.length);
+  const peakMonth = last6MonthsData.reduce(
+    (max, item) => (item.revenue > max.revenue ? item : max),
+    last6MonthsData[0]
+  );
 
   return (
     <section
@@ -353,7 +357,7 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
       </div>
 
       {/* =================================================================== */}
-      {/* SECTION 2 (RIGHT): REVENUE FOR LAST 4 MONTHS (COMPACT PROPORTIONS) */}
+      {/* SECTION 2 (RIGHT): REVENUE FOR LAST 6 MONTHS (COMPACT PROPORTIONS) */}
       {/* =================================================================== */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-3.5 sm:p-4 flex flex-col justify-between">
         {/* Header with Executive KPI Metrics */}
@@ -365,24 +369,22 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
               </div>
               <div>
                 <h3 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-tight">
-                  Last 4 Months Revenue
+                  Last 6 Months Revenue
                 </h3>
                 <p className="text-[10px] text-slate-500 hidden sm:block">
-                  Sep – Dec Performance Overview
+                  Jul – Dec Performance Overview
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
-              Q4 FY24
-            </span>
+            
           </div>
 
           {/* Micro KPI Row for Executive Leadership */}
           <div className="grid grid-cols-3 gap-2 mt-2.5">
             <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80">
-              <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">4-Mo Total</div>
+              <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-500">6-Mo Total</div>
               <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
-                {(total4MonthsRevenue / 1000000).toFixed(2)}M BDT
+                {(total6MonthsRevenue / 1000000).toFixed(2)}M BDT
               </div>
             </div>
             <div className="p-2 rounded-lg bg-teal-50/80 border border-teal-200/80">
@@ -394,21 +396,21 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
             <div className="p-2 rounded-lg bg-emerald-50/80 border border-emerald-200/80">
               <div className="text-[9px] font-semibold uppercase tracking-wider text-emerald-700">Peak Month</div>
               <div className="text-xs sm:text-sm font-bold text-emerald-950 mt-0.5 flex items-center justify-between">
-                <span>Dec: 810k</span>
+                <span>{peakMonth.month.slice(0, 3)}: {(peakMonth.revenue / 1000).toFixed(0)}k</span>
                 <Sparkles className="w-3 h-3 text-emerald-600 shrink-0" />
               </div>
             </div>
           </div>
         </div>
 
-        {/* 4-Month Revenue Visual Chart (Compact height so entire dashboard fits on 1 screen) */}
+        {/* 6-Month Revenue Visual Chart (Compact height so entire dashboard fits on 1 screen) */}
         <div className="mt-2.5 p-2.5 bg-slate-50/90 rounded-lg border border-slate-200 flex-1 flex flex-col justify-center">
           <div className="w-full h-48 sm:h-52 lg:h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                data={last4MonthsData}
-                margin={{ top: 18, right: 15, left: -10, bottom: 0 }}
-                barCategoryGap="22%"
+                data={last6MonthsData}
+                margin={{ top: 18, right: 12, left: -10, bottom: 0 }}
+                barCategoryGap="16%"
               >
                 <defs>
                   <linearGradient id="execRevenueGrad" x1="0" y1="0" x2="0" y2="1">
@@ -423,19 +425,20 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                 <XAxis
                   dataKey="month"
-                  tick={{ fontSize: 11, fill: '#334155', fontWeight: 600 }}
+                  tick={{ fontSize: 11, fill: "#334155", fontWeight: 600 }}
+                  tickFormatter={(val: string) => val.slice(0, 3)}
                   tickLine={false}
-                  axisLine={{ stroke: '#CBD5E1' }}
+                  axisLine={{ stroke: "#CBD5E1" }}
                 />
                 <YAxis
-                  tick={{ fontSize: 10, fill: '#64748B' }}
+                  tick={{ fontSize: 10, fill: "#64748B" }}
                   tickLine={false}
                   axisLine={false}
                   domain={[0, 920000]}
                   tickFormatter={(val: number) => `${(val / 1000).toFixed(0)}k`}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(226, 232, 240, 0.4)' }}
+                  cursor={{ fill: "rgba(226, 232, 240, 0.4)" }}
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
                       const data = payload[0].payload;
@@ -443,7 +446,7 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
                         <div className="bg-slate-900/95 backdrop-blur-xs text-white p-2 rounded-lg shadow-xl border border-slate-700 text-xs min-w-[150px]">
                           <div className="font-bold text-slate-200 border-b border-slate-700 pb-1 mb-1.5 flex items-center justify-between">
                             <span className="text-xs font-bold">{data.month}</span>
-                            <span className="text-[9px] text-teal-400 font-semibold">Q4 Revenue</span>
+                            <span className="text-[9px] text-teal-400 font-semibold">Revenue</span>
                           </div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-slate-400 text-[11px]">Total Billed:</span>
@@ -452,7 +455,7 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
                             </span>
                           </div>
                           <div className="text-[9px] text-slate-400 mt-1 pt-1 border-t border-slate-800">
-                            Share of Q4: {((data.revenue / total4MonthsRevenue) * 100).toFixed(1)}%
+                            Share of Period: {((data.revenue / total6MonthsRevenue) * 100).toFixed(1)}%
                           </div>
                         </div>
                       );
@@ -465,26 +468,26 @@ export const ExecutiveSummaryRow: React.FC<ExecutiveSummaryRowProps> = ({
                   dataKey="revenue"
                   name="Monthly Revenue"
                   radius={[4, 4, 0, 0]}
-                  barSize={38}
+                  barSize={32}
                   label={{
-                    position: 'top',
+                    position: "top",
                     formatter: (val: any) =>
-                      typeof val === 'number'
+                      typeof val === "number"
                         ? `${(val / 1000).toFixed(0)}k`
-                        : val ? `${val}` : '',
-                    fill: '#0F172A',
-                    fontSize: 10.5,
+                        : val ? `${val}` : "",
+                    fill: "#0F172A",
+                    fontSize: 10,
                     fontWeight: 700,
                     offset: 4,
                   }}
                 >
-                  {last4MonthsData.map((entry, index) => {
-                    const isPeak = entry.month === 'December';
+                  {last6MonthsData.map((entry, index) => {
+                    const isPeak = entry.month === peakMonth.month;
                     return (
                       <Cell
                         key={`cell-${index}`}
-                        fill={isPeak ? 'url(#peakRevenueGrad)' : 'url(#execRevenueGrad)'}
-                        stroke={isPeak ? '#047857' : '#0F766E'}
+                        fill={isPeak ? "url(#peakRevenueGrad)" : "url(#execRevenueGrad)"}
+                        stroke={isPeak ? "#047857" : "#0F766E"}
                         strokeWidth={1}
                       />
                     );
