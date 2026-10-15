@@ -158,9 +158,13 @@ export const EstateMap: React.FC<EstateMapProps> = ({
 
       const isSelected = selectedAsset?.id === asset.id;
       const isLeased = asset.assetType === 'Leased';
+      const isAllocation =
+        asset.assetType === 'Allocations' || asset.assetType === 'Allocation';
 
       const pinBg = isSelected
         ? '#2563eb'
+        : isAllocation
+        ? '#7c3aed'
         : isLeased
         ? '#0d9488'
         : '#ea580c';
@@ -198,13 +202,15 @@ export const EstateMap: React.FC<EstateMapProps> = ({
       try {
         const marker = L.marker([lat, lng], { icon: customIcon });
 
+        const badgeBg = isAllocation ? '#7c3aed' : isLeased ? '#0d9488' : '#ea580c';
+
         const popupContent = `
           <div style="font-family: system-ui, -apple-system, sans-serif; min-width: 200px; padding: 2px;">
             <div style="font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 3px;">
               ${asset.clientName}
             </div>
             <div style="display: flex; gap: 4px; margin-bottom: 6px;">
-              <span style="font-size: 10px; font-weight: 700; color: #ffffff; background: ${isLeased ? '#0d9488' : '#ea580c'}; padding: 1px 6px; border-radius: 4px;">
+              <span style="font-size: 10px; font-weight: 700; color: #ffffff; background: ${badgeBg}; padding: 1px 6px; border-radius: 4px;">
                 ${asset.assetType}
               </span>
               <span style="font-size: 10px; font-weight: 600; color: #0f172a; background: #e2e8f0; padding: 1px 6px; border-radius: 4px;">
@@ -214,9 +220,11 @@ export const EstateMap: React.FC<EstateMapProps> = ({
             <div style="font-size: 11px; color: #334155; line-height: 1.6; border-top: 1px solid #e2e8f0; padding-top: 5px;">
               <div><strong>Land Amount:</strong> ${asset.landAmount}</div>
               <div><strong>Mouza:</strong> ${asset.mouza}</div>
+              ${asset.allocationDuration ? `<div><strong>Duration:</strong> <span style="font-weight: 700; color: #7c3aed;">${asset.allocationDuration}</span></div>` : ''}
               <div><strong>Agreement Date:</strong> ${asset.agreementDate}</div>
               <div><strong>Renewable Date:</strong> ${asset.renewableDate}</div>
               <div><strong>Installment Fee:</strong> <span style="font-weight: 700; color: ${asset.installmentStatus === 'Paid' ? '#059669' : '#e11d48'};">${asset.installmentAmount.toLocaleString()} BDT (${asset.installmentStatus})</span></div>
+              <div><strong>Paid Amount:</strong> <span style="font-weight: 700; color: #059669;">${asset.paidAmount.toLocaleString()} BDT</span></div>
               <div><strong>Due Amount:</strong> <span style="font-weight: 700; color: ${asset.dueAmount > 0 ? '#b91c1c' : '#475569'};">${asset.dueAmount > 0 ? `${asset.dueAmount.toLocaleString()} BDT (${asset.dueMonths} ${asset.dueMonths === 1 ? 'month' : 'months'})` : '0 BDT'}</span></div>
             </div>
           </div>

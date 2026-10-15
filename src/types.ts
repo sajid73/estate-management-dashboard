@@ -32,8 +32,8 @@ export interface EstateHierarchy {
   };
 }
 
-export type AssetType = 'Leased' | 'Rented';
-export type AssetTypeFilter = 'All' | 'Leased' | 'Rented';
+export type AssetType = 'Leased' | 'Licensed' | 'Allocations' | 'Allocation' | 'Rented';
+export type AssetTypeFilter = 'All' | 'Leased' | 'Licensed' | 'Allocations';
 export type InstallmentStatus = 'Paid' | 'Unpaid';
 
 export type AssetCategory =
@@ -69,8 +69,10 @@ export interface RentedAsset {
   longitude: number;
   installmentAmount: number;
   installmentStatus: InstallmentStatus;
+  paidAmount: number;
   dueAmount: number;
   dueMonths: number;
+  allocationDuration?: string;
 }
 
 export type VacantStatus = 'Ready for Tender' | 'Under Survey' | 'Tender Scheduled' | 'Available for Lease';

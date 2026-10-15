@@ -94,6 +94,7 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
               <th className="py-2.5 px-2.5 whitespace-nowrap">Category</th>
               <th className="py-2.5 px-2.5 whitespace-nowrap">Lease Dates</th>
               <th className="py-2.5 px-2.5 whitespace-nowrap">Installment Fee</th>
+              <th className="py-2.5 px-2.5 whitespace-nowrap">Paid Amount</th>
               <th className="py-2.5 px-2.5 whitespace-nowrap">Due Amount</th>
               <th className="py-2.5 px-2 text-center whitespace-nowrap w-[76px]">Actions</th>
             </tr>
@@ -101,7 +102,7 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
           <tbody className="divide-y divide-slate-200">
             {paginatedAssets.length === 0 ? (
               <tr>
-                <td colSpan={6} className="text-center py-12 text-slate-400">
+                <td colSpan={7} className="text-center py-12 text-slate-400">
                   <Inbox className="w-7 h-7 mx-auto mb-1.5 opacity-40" />
                   <span className="text-xs">No matching asset records found. Adjust your filters or search.</span>
                 </td>
@@ -178,6 +179,18 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                           </span>
                         </div>
                       )}
+                    </td>
+
+                    {/* Paid Amount (Total amount paid so far for this asset) */}
+                    <td className="py-2 px-2.5 whitespace-nowrap">
+                      <div className="flex flex-col items-start leading-tight">
+                        <span className="text-xs font-semibold text-emerald-800">
+                          {row.paidAmount.toLocaleString()} BDT
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-normal">
+                          Paid so far
+                        </span>
+                      </div>
                     </td>
 
                     {/* Due Amount (Amount + Duration in bracket) */}
@@ -331,7 +344,16 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                   {detailAsset.clientName}
                 </div>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-900 border border-teal-300">
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                      detailAsset.assetType === 'Allocations' ||
+                      detailAsset.assetType === 'Allocation'
+                        ? 'bg-purple-100 text-purple-900 border-purple-300'
+                        : detailAsset.assetType === 'Leased'
+                        ? 'bg-teal-100 text-teal-900 border-teal-300'
+                        : 'bg-amber-100 text-amber-900 border-amber-300'
+                    }`}
+                  >
                     {detailAsset.assetType}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
@@ -363,7 +385,7 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                 </div>
               </div>
 
-              {/* Installment and Due info */}
+              {/* Installment, Paid and Due info */}
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-600">Installment Fee:</span>
@@ -389,6 +411,13 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+                  <span className="font-semibold text-slate-600">Paid Amount (So far):</span>
+                  <span className="font-bold text-emerald-700 text-xs">
+                    {detailAsset.paidAmount.toLocaleString()} BDT
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-slate-200 pt-2">
                   <span className="font-semibold text-slate-600">Due Amount:</span>
                   {detailAsset.dueAmount > 0 ? (
                     <span className="font-bold text-rose-700 text-xs">
@@ -398,6 +427,15 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                     <span className="font-semibold text-slate-500">0 BDT (No Due)</span>
                   )}
                 </div>
+
+                {detailAsset.allocationDuration && (
+                  <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+                    <span className="font-semibold text-slate-600">Allocation Duration:</span>
+                    <span className="font-bold text-purple-700 text-xs">
+                      {detailAsset.allocationDuration}
+                    </span>
+                  </div>
+                )}
 
                 <div className="flex items-center justify-between border-t border-slate-200 pt-2 text-[10px] text-slate-400">
                   <span>Coordinates:</span>

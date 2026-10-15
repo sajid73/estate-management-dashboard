@@ -81,8 +81,18 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
     () => rentedLandData.filter((i) => i.assetType === 'Leased').length,
     []
   );
-  const rentedCount = useMemo(
-    () => rentedLandData.filter((i) => i.assetType === 'Rented').length,
+  const licensedCount = useMemo(
+    () =>
+      rentedLandData.filter(
+        (i) => i.assetType === 'Licensed' || i.assetType === 'Rented'
+      ).length,
+    []
+  );
+  const allocationsCount = useMemo(
+    () =>
+      rentedLandData.filter(
+        (i) => i.assetType === 'Allocations' || i.assetType === 'Allocation'
+      ).length,
     []
   );
 
@@ -106,9 +116,22 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
   // Filter pipeline: Asset Type -> Search -> Mouza -> Category -> Date Range
   const filteredAssets = useMemo(() => {
     return rentedLandData.filter((item) => {
-      // 1. Asset Type Tab ('All', 'Leased', or 'Rented')
-      if (activeAssetType !== 'All' && item.assetType !== activeAssetType) {
-        return false;
+      // 1. Asset Type Tab ('All', 'Leased', 'Licensed', or 'Allocations')
+      if (activeAssetType !== 'All') {
+        if (activeAssetType === 'Allocations') {
+          if (
+            item.assetType !== 'Allocations' &&
+            item.assetType !== 'Allocation'
+          ) {
+            return false;
+          }
+        } else if (activeAssetType === 'Licensed') {
+          if (item.assetType !== 'Licensed' && item.assetType !== 'Rented') {
+            return false;
+          }
+        } else if (item.assetType !== activeAssetType) {
+          return false;
+        }
       }
 
       // 2. Search Term Filter
@@ -222,7 +245,8 @@ export const RentedLandModal: React.FC<RentedLandModalProps> = ({
                 }}
                 allCount={allCount}
                 leasedCount={leasedCount}
-                rentedCount={rentedCount}
+                licensedCount={licensedCount}
+                allocationsCount={allocationsCount}
               />
             </div>
 
