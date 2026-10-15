@@ -211,7 +211,7 @@ export const EstateMap: React.FC<EstateMapProps> = ({
             </div>
             <div style="display: flex; gap: 4px; margin-bottom: 6px;">
               <span style="font-size: 10px; font-weight: 700; color: #ffffff; background: ${badgeBg}; padding: 1px 6px; border-radius: 4px;">
-                ${asset.assetType}
+                ${isAllocation ? 'Allocated (6-Month)' : asset.assetType}
               </span>
               <span style="font-size: 10px; font-weight: 600; color: #0f172a; background: #e2e8f0; padding: 1px 6px; border-radius: 4px;">
                 ${asset.category}

@@ -354,7 +354,10 @@ export const RentedLandTable: React.FC<RentedLandTableProps> = ({
                         : 'bg-amber-100 text-amber-900 border-amber-300'
                     }`}
                   >
-                    {detailAsset.assetType}
+                    {detailAsset.assetType === 'Allocations' ||
+                    detailAsset.assetType === 'Allocation'
+                      ? 'Allocated (6-Month)'
+                      : detailAsset.assetType}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                     {getCategoryIcon(detailAsset.category)}

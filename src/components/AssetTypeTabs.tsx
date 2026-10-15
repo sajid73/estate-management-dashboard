@@ -26,7 +26,7 @@ export const AssetTypeTabs: React.FC<AssetTypeTabsProps> = ({
     { id: 'All', label: 'All Assets', count: allCount },
     { id: 'Leased', label: 'Leased', count: leasedCount },
     { id: 'Licensed', label: 'Licensed', count: finalLicensedCount },
-    { id: 'Allocations', label: 'Allocations', count: allocationsCount },
+    { id: 'Allocations', label: 'Allocated (6-Month)', count: allocationsCount },
   ];
 
   return (
